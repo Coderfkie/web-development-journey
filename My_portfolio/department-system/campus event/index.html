@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Event System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Login Page -->
+    <div class="login-card" id="loginPage">
+        <h2>Campus Event Portal</h2>
+        <input type="text" id="username" placeholder="Student ID">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <header>
+            <h2>Upcoming Events</h2>
+            <button onclick="logout()">Logout</button>
+        </header>
+
+        <div class="event-container" id="eventContainer">
+            <!-- Events injected by JS -->
+        </div>
+
+        <!-- Admin Add Event Section -->
+        <div class="admin-section">
+            <h3>Add New Event</h3>
+            <input type="text" id="eventTitle" placeholder="Event Title">
+            <input type="date" id="eventDate">
+            <textarea id="eventDesc" placeholder="Event Description"></textarea>
+            <button onclick="addEvent()">Add Event</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

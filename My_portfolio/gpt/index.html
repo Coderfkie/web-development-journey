@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fekadu Fentahun | Portfolio</title>
+    <link rel="icon" href="image/cv-title.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="profile-img">
+            <img src="image/cv.png" alt="Fekadu Fentahun">
+        </div>
+        <ul id="nav-list">
+            <div class="nav-indicator" id="indicator"></div>
+            <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about" class="nav-link"><i class="fas fa-user"></i> About Me</a></li>
+            <li><a href="#skills" class="nav-link"><i class="fas fa-code"></i> Skills</a></li>
+            <li><a href="#education" class="nav-link"><i class="fas fa-graduation-cap"></i> Education</a></li>
+            <li><a href="#certificates" class="nav-link"><i class="fas fa-certificate"></i> Certificates</a></li>
+            <li><a href="#projects" class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a></li>
+            <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+        <section id="home" class="section">
+            <div class="home-hero">
+                <h1>Hi, I'm Fekadu Fentahun</h1>
+                <p>Passionate Computer Science Student & Software Developer</p>
+                <a href="#projects" class="cta-btn">View My Projects</a>
+                <div class="home-page-image">
+                    <img src="image/home page.png" alt="Fekadu Fentahun">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2>About Me</h2>
+            <p>I am a second-year Computer Science student at Debre Markos University. Experienced with Java and C++, building practical software solutions for real-world problems. I enjoy learning new technologies and applying them to solve challenges efficiently.</p>
+        </section>
+
+        <section id="skills" class="section">
+            <h2>Skills</h2>
+            <div class="skill-category">
+                <h3>Languages & Web</h3>
+                <div class="skill-tags">
+                    <span class="tag" data-info="Java: OOP & Desktop Apps">Java</span>
+                    <span class="tag" data-info="C++: Data Structures & Algorithms">C++</span>
+                    <span class="tag" data-info="SQL: Relational Database Design">SQL</span>
+                    <span class="tag" data-info="HTML/CSS: Responsive Web Design">HTML/CSS</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Tools & Software</h3>
+                <div class="skill-tags">
+                    <span class="tag" data-info="VS Code: Primary editor">VS Code</span>
+                    <span class="tag" data-info="Git & GitHub: Version control & collaboration">Git & GitHub</span>
+                    <span class="tag" data-info="NetBeans: Java development">NetBeans</span>
+                </div>
+            </div>
+            <div id="skill-details"><p>Click a skill to see details</p></div>
+        </section>
+
+        <section id="education" class="section">
+            <h2>Education</h2>
+            <div class="edu-container">
+                <div class="dmu-logo">
+                    <img src="image/image.png" alt="Debre Markos University">
+                </div>
+                <div class="edu-details">
+                    <h3>Debre Markos University</h3>
+                    <p>BSc in Computer Science (2024-Present)</p>
+                    <p>Focus: Programming, Data Structures, Software Fundamentals</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificates" class="section">
+            <h2>Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <p>Programming Fundamental - Udacity</p>
+                    <img src="image/prog certificate.png" alt="" class="cert-img">
+                </div>
+                <div class="cert-card">
+                    <p>How To Take Course - Resource Hub</p>
+                    <img src="image/e1 how to take course.png" alt="" class="cert-img">
+                </div>
+                <!-- Add remaining certificates here -->
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2>Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Pharmacy Management System</h3>
+                    <p>Java OOP project to manage medicine records efficiently.</p>
+                    <a href="https://github.com/Coderfkie/Pharmacy-Management-System-Java" target="_blank">View Code</a>
+                </div>
+                <div class="project-card">
+                    <h3>CGPA Calculator</h3>
+                    <p>C++ console app to calculate GPA/CGPA based on university credit hours.</p>
+                    <a href="https://github.com/Coderfkie/SIMPLE-UNIVERSITY-GPA-CGPA-CALCULATOR" target="_blank">View Code</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Contact Me</h2>
+            <div class="contact-social-icons">
+                <a href="https://www.upwork.com/freelancers/~019131bee4e4b2619f" target="_blank"><i class="fa-brands fa-upwork"></i></a>
+                <a href="https://www.linkedin.com/in/coderfkie" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Coderfkie" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://instagram.com/coderfkie" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <form id="contact-form">
+                <input type="text" name="from_name" placeholder="Your Name" required>
+                <input type="email" name="from_email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <p id="status"></p>
+        </section>
+
+        <footer>
+            &copy; <span id="year"></span> Fekadu Fentahun. All rights reserved.
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init("GdbjHLQIgGkSO9iDQ");
+document.getElementById("contact-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    emailjs.sendForm('service_es9akxc', 'template_roynqjh', this)
+    .then(()=>{ document.getElementById("status").innerText="Message sent!"; this.reset(); })
+    .catch(err=>{ document.getElementById("status").innerText="Error: "+JSON.stringify(err); });
+});
+document.getElementById("year").innerText = new Date().getFullYear();
+</script>
+</body>
+</html>

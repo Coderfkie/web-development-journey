@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="dash.css">
+</head>
+<body>
+
+<nav>
+    <h3>🎓 Student Dashboard</h3>
+    <button onclick="logout()">Logout</button>
+</nav>
+
+<div class="container">
+
+    <div class="card profile">
+        <h2>Student Profile</h2>
+        <p>Name: Fekadu Fentahun</p>
+        <p>Department: Computer Science</p>
+        <p>Year: 2nd Year</p>
+    </div>
+
+    <div class="card">
+        <h2>Add Course</h2>
+        <input type="text" id="courseName" placeholder="Course Name">
+       <select id="grade">
+    <option value="">Select Grade</option>
+    <option value="4.0">A+</option>
+    <option value="4.0">A</option>
+    <option value="3.75">A-</option>
+    <option value="3.5">B+</option>
+    <option value="3.0">B</option>
+    <option value="2.75">B-</option>
+    <option value="2.5">C+</option>
+    <option value="2.0">C</option>
+    <option value="1.75">C-</option>
+    <option value="1.5">D+</option>
+    <option value="1.0">D</option>
+    <option value="0">F</option>
+</select>
+
+        <input type="number" id="credit" placeholder="Credit Hour">
+        <button onclick="addCourse()">Add</button>
+    </div>
+
+    <div class="card">
+        <h2>GPA</h2>
+        <h1 id="gpa">0.00</h1>
+        <canvas id="gpaChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Assignments</h2>
+        <input type="text" id="taskInput" placeholder="New Assignment">
+        <button onclick="addTask()">Add</button>
+        <ul id="taskList"></ul>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+አዎ coder fkie 🔥 አሁን በጣም ጥሩ ፍጥነት እየሄድክ ነው። ሁለቱንም ስራዎች ተመልክቻለሁ። እንደተስማማነው Review → ማስተካከያ → ቀጣይ Lesson ነው።
+
+📊 1. Position Homework Review
+
+የጻፍኸው:
+
+.card {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+}
+✅ እነዚህ ትክክል ናቸው
+
+card → relative ✅
+
+badge → absolute ✅
+
+navbar → sticky + top: 0 ✅
+
+Screenshot ላይ NEW በCard ላይ በቀኝ በላይ መቀመጡም ጥሩ ነው።
+
+🔴 ግን አንድ አስፈላጊ bug አለ
+
+የጻፍኸው:
+
+.button {
+    position: fixed;
+}
+
+HTML ግን:
+
+<button>Buy Now</button>
+
+እዚህ .button ምንም element አያገኝም።
+
+ምክንያቱም .button ማለት:
+
+class="button"
+
+ያለውን element እየፈለገ ነው።
+
+ሁለት መንገድ አለህ
+
+Option 1:
+
+<button class="button">Buy Now</button>
+
+ከዚያ:
+
+.button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+Option 2:
+
+button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+👉 እዚህ Option 1 ን እመክርሃለሁ። ምክንያቱም ወደፊት button ብዙ ሲኖርህ ሁሉንም fixed እንዳታደርግ።
+
+Position Score: 92/100 ⭐
+📊 2. CSS Grid Homework Review
+
+የጻፍኸው:
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    padding: 30px;
+    border: solid red;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgb(228, 38, 38);
+
+    grid-column: span 2;
+}
+
+እና:
+
+.box {
+    color: yellow;
+    background-color: black;
+    padding: 10px;
+    border: solid blue;
+    border-radius: 10px;
+    box-shadow: 0px 5px 20px rgb(57, 13, 218);
+}
+
+Screenshot ላይ:
+
+┌──────────┬──────────┬──────────┐
+│   Html   │Javascript│   Java   │
+├──────────┼──────────┼──────────┤
+│   C++    │ GitHub   │          │
+└──────────┴──────────┴──────────┘
+
+ይሄ Grid በትክክል እየሰራ ነው። 🔥
+
+✅ በትክክል የተጠቀምካቸው
+display: grid;
+
+✅
+
+grid-template-columns: 1fr 1fr 1fr;
+
+✅
+
+gap: 30px;
+
+✅
+
+padding, border, border-radius, box-shadow እንደጨመርክም ጥሩ ነው።
+
+🔴 ግን grid-column ላይ አንድ ስህተት አለ
+
+ይሄ:
+
+.container {
+    grid-column: span 2;
+}
+
+እዚህ ቦታ አይገባም።
+
+grid-column ብዙውን ጊዜ Grid child ላይ ነው የምንጠቀመው።
+
+ለምሳሌ:
+
+.box:first-child {
+    grid-column: span 2;
+}
+
+ይሄ ማለት:
+
+First box ሁለት columns ይይዝ።
+
+🔥 ለምሳሌ
+Before:
+
+┌──────┬──────┬──────┐
+│ HTML │ CSS  │  JS  │
+├──────┼──────┼──────┤
+│ Java │ C++  │ Git  │
+└──────┴──────┴──────┘
+
+First box:
+
+.box:first-child {
+    grid-column: span 2;
+}
+
+ከሆነ:
+
+┌────────────┬──────┐
+│    HTML    │ CSS  │
+├──────┬─────┼──────┤
+│  JS  │ Java│ C++  │
+├──────┴─────┼──────┤
+│     Git    │
+└────────────┴──────┘
+
+ይሄ ነው grid-column: span 2 የሚያደርገው።
+
+እንግዲህ grid-column ለምን child ላይ እንደሚጻፍ ተረድተህ ብቻ ቀጥል።
+
+🟡 ሌላ ትንሽ ነገር
+
+Homework ላይ 6 cards እንድትሰራ ነግሬህ ነበር:
+
+HTML
+CSS
+JavaScript
+Java
+C++
+Git & GitHub
+
+Screenshot ላይ 5 ብቻ አያለሁ:
+
+HTML
+JavaScript
+Java
+C++
+Git & GitHub
+
+CSS card የሚጎድል ይመስላል።
+
+👉 ይሄን አሁን እንደገና ሰርተህ እንድትልክ አልጠይቅህም። ቀጣይ homework ላይ እንደምታስተካክለው እንወስደዋለን።
+
+Grid Score: 93/100 ⭐
+🏆 አጠቃላይ
+Topic	Score
+Flexbox	95/100
+Position	92/100
+Grid	93/100
+
+Overall: 93/100 🔥
+
+በተለይ screenshot አንስተህ እየላክህ መስራትህ ጥሩ የመማር ዘዴ ነው።
+
+🚀 CSS Day 7: Advanced CSS Grid
+
+አሁን የGrid መሠረት ገብቶሃል። እንግዲህ ትንሽ እንጨምር።
+
+1. repeat()
+
+አሁን እንዲህ ጽፈሃል:
+
+grid-template-columns: 1fr 1fr 1fr;
+
+ይሄ እንዲህ ሊጻፍ ይችላል:
+
+grid-template-columns: repeat(3, 1fr);
+
+ሁለቱም አንድ ናቸው።
+
+repeat(3, 1fr)
+
+3 times
+   ↓
+1fr 1fr 1fr
+2. repeat(4, 1fr)
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+ይሄ:
+
+┌────┬────┬────┬────┐
+│ 1  │ 2  │ 3  │ 4  │
+└────┴────┴────┴────┘
+
+4 columns ይፈጥራል።
+
+3. minmax()
+
+ይሄ ለResponsive Design በጣም ጠቃሚ ነው።
+
+grid-template-columns: repeat(3, minmax(200px, 1fr));
+
+minmax(200px, 1fr) ማለት:
+
+Column ከ200px በታች አይውረድ፣ ቦታ ካለ ግን እስከ 1fr ይስፋፋ።
+
+4. auto-fit ⭐⭐⭐
+
+ይሄ በmodern websites በጣም ጠቃሚ ነው።
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+}
+
+አሁን Browser ስፋት ሲቀንስ የCards ቁጥር በራሱ ይቀንሳል።
+
+ለምሳሌ Desktop:
+
+┌────┬────┬────┬────┐
+│ 1  │ 2  │ 3  │ 4  │
+└────┴────┴────┴────┘
+
+Tablet:
+
+┌────┬────┬────┐
+│ 1  │ 2  │ 3  │
+├────┼────┼────┤
+│ 4  │ 5  │ 6  │
+└────┴────┴────┘
+
+Mobile:
+
+┌────────┐
+│   1    │
+├────────┤
+│   2    │
+├────────┤
+│   3    │
+└────────┘
+
+🔥 ይሄ የResponsive Web Design መሠረት ነው።
+
+5. grid-template-areas
+
+ይሄ ደግሞ በጣም ጠቃሚ ነው።
+
+ለምሳሌ website:
+
+┌─────────────────────┐
+│       HEADER        │
+├─────────┬───────────┤
+│ SIDEBAR │   MAIN    │
+├─────────┴───────────┤
+│       FOOTER        │
+└─────────────────────┘
+
+CSS:
+
+.container {
+    display: grid;
+
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+}
+
+ከዚያ:
+
+.header {
+    grid-area: header;
+}
+
+.sidebar {
+    grid-area: sidebar;
+}
+
+.main {
+    grid-area: main;
+}
+
+.footer {
+    grid-area: footer;
+}
+
+ይሄን በቀጣይ project ላይ እንጠቀማለን።
+
+📝 Day 7 Homework
+
+አዲስ:
+
+day7-grid-responsive/
+│
+├── index.html
+└── style.css
+6 Skill Cards ስራ:
+HTML
+CSS
+JavaScript
+Java
+C++
+Git & GitHub
+
+እንዲህ አድርግ:
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+    gap: 20px;
+}
+
+ከዚያ Cards ላይ:
+
+padding
+border
+border-radius
+box-shadow
+text-align
+
+ተጠቀም።
+
+🔥 Challenge 1
+
+repeat() ሳትጠቀም 3 columns ስራ።
+
+ከዚያ repeat(3, 1fr) ተጠቀም።
+
+ሁለቱን አነጻጽር።
+
+🔥 Challenge 2
+grid-column: span 2;
+
+በአንድ .box child ላይ ተጠቀም።
+
+እና ምን እንደተቀየረ ተመልከት።
+
+🔥 Challenge 3
+
+Browser ን በmouse ቀንስና አስፋፋ።
+
+Desktop → Tablet → Mobile ላይ Cards እንዴት እንደሚቀየሩ ተመልከት።

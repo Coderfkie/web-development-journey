@@ -1,0 +1,35 @@
+*{
+    box-sizing: border-box;
+}
+nav{
+    display: flex;
+    justify-content: space-around;
+    background-color: blue;
+}
+a{
+    color:white;
+    text-decoration: none;
+}
+
+nav a{
+    color: rgb(249, 250, 248);
+    text-decoration: none;
+    font-size: 18px;
+}
+.container{
+    display: flex;
+    gap: 20px;
+}
+.box{
+    margin: 15px;
+    padding: 15px;
+    color: deeppink;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+}
+@media(max-width:600px){
+.nav{
+    flex-direction: column;
+}
+}

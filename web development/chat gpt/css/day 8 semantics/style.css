@@ -1,0 +1,57 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    margin: 30px;
+    background-color: rgb(236, 213, 183);
+}
+img{
+    width: 100px;
+    border-radius: 50%;
+}
+nav{
+    text-overflow: flex;
+}
+form{
+    color: red;
+
+}
+.container{
+    color: green;
+    margin: 5px;
+    padding: 10px;
+    border: solid blue ;
+    border-radius: 8px;
+}
+#about{
+    color: rgb(179, 176, 21);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+section p{
+    font-weight: 100;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    line-height: 25px;
+}
+nav a:hover{
+    color:red;
+}
+img:hover{
+    width:240px;
+}
+h1,h2{
+    color: red;
+}
+button {
+    background-color: blue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkblue;
+}

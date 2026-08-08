@@ -1,0 +1,22 @@
+.container{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    padding: 30px;
+    border: solid red ;
+    border-radius: 10px;
+    box-shadow:  0px 4px 15px rgb(228, 38, 38);
+    
+}
+.box{
+    color:yellow;
+    background-color: black;
+    padding: 10px;
+    border: solid blue;
+    border-radius: 10px;
+    box-shadow: 0px 5px 20px rgb(57, 13, 218);
+    
+}
+.box:hover{
+color: white;
+}

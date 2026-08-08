@@ -1,0 +1,19 @@
+.card{
+    margin: 20px;
+    padding: 10px;
+    border: solid red;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px gray;
+    height: 100px;
+    width: 180px;
+    text-align: center;
+}
+ .card:hover{
+    transform: translateY(-10px);
+}
+.card{
+    transition: 0.3s;
+} 
+h1{
+    color: gold;
+}

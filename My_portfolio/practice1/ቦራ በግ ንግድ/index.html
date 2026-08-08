@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ቦራ ከብት ንግድ | Bora Kebt Nigid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== PUBLIC SITE ===================== -->
+<div id="publicSite">
+  <nav class="topbar">
+    <div class="brand"><span class="stamp">ቦራ</span>ቦራ ከብት ንግድ</div>
+    <div class="nav-links">
+      <a href="#catalog">ምርቶች</a>
+      <a href="#contact">አግኙን</a>
+    </div>
+    <button class="admin-btn" onclick="openAdminLogin()">አስተዳዳሪ</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">ከገበያ ቀጥታ ወደ እርስዎ</span>
+      <h1>ጤናማ በግ፣ ላም፣ በሬ እና አህያ<br>በታማኝነት እንሸጣለን</h1>
+      <p class="sub">በዓመታት ልምድ የተገነባ የከብት ንግድ ስራ — እያንዳንዱ እንስሳ ዕድሜ፣ ክብደት እና ጤንነቱ ተረጋግጦ ለገበያ ይቀርባል።</p>
+      <div class="hero-cta">
+        <a href="#catalog" class="btn btn-primary">ምርቶችን ይመልከቱ</a>
+        <a href="#contact" class="btn btn-outline">አግኙን</a>
+      </div>
+      <div class="ticker">
+        <span id="tickAvail">0 እንስሳት ዝግጁ</span>
+        <span id="tickSheep">0 በግ</span>
+        <span id="tickCattle">0 ላም/በሬ</span>
+        <span id="tickDonkey">0 አህያ</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">ካታሎግ</span>
+        <h2>ለሽያጭ የቀረቡ እንስሳት</h2>
+        <p>ዝርያ፣ ዕድሜ፣ ክብደት እና ዋጋ ተዘርዝሮ ቀርቧል። ለበለጠ መረጃ ወይም ለማዘዝ ያግኙን።</p>
+      </div>
+      <div class="filters" id="filterBar"></div>
+      <div class="grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">አግኙን</span>
+        <h2>ትዕዛዝ ለመስጠት ወይም ጥያቄ ለመጠየቅ</h2>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h3>በቀጥታ ይደውሉልን</h3>
+          <p>በስልክ ወይም በTelegram በቀጥታ ማነጋገር ይችላሉ፣ ወይም ከጎን ያለውን ቅጽ ይሙሉልን።</p>
+          <p><strong>ፈንታሁን መሰረት (ቦራ)</strong></p>
+          <div class="contact-line"><span class="ic">📞</span> <span>+251 967144080</span></div>
+          <div class="contact-line"><span class="ic">📍</span> <span>አድራሻ: ደባርቅ ሰ/ጎንደር ኢትዮጵያ</span></div>
+          <a class="btn wa-btn" style="margin-bottom:14px;" href="https://t.me/coderfkie" target="_blank" rel="noopener">💬 በTelegram አግኙን</a>
+        
+        </div>
+        <form class="contact-form" id="inquiryForm">
+          <div>
+            <label>ሙሉ ስም</label>
+            <input type="text" id="inqName" required>
+          </div>
+          <div>
+            <label>ስልክ ቁጥር</label>
+            <input type="tel" id="inqPhone" required placeholder="09XXXXXXXX">
+          </div>
+          <div>
+            <label>የፈለጉት እንስሳ አይነት</label>
+            <select id="inqAnimal">
+              <option value="ማንኛውም">ማንኛውም</option>
+              <option value="በግ">በግ</option>
+              <option value="ላም">ላም</option>
+              <option value="በሬ">በሬ</option>
+              <option value="አህያ">አህያ</option>
+            </select>
+          </div>
+          <div>
+            <label>መልዕክት</label>
+            <textarea id="inqMsg" placeholder="ተጨማሪ ዝርዝር..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">መልዕክት ላክ</button>
+          <div class="form-msg success" id="formSuccessMsg">✓ መልዕክትዎ ደርሶናል! በቅርቡ እናገኝዎታለን።</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand"><span class="stamp">ቦራ</span> ቦራ ከብት ንግድ</div>
+    <div>© 2026 ፈንታሁን መሰረት ከብት ንግድ — ሁሉም መብቶች የተጠበቁ ናቸው።</div>
+  </footer>
+</div>
+
+<!-- ===================== ADMIN LOGIN ===================== -->
+<div id="adminOverlay">
+  <div class="pin-box">
+    <h3>🔒 የአስተዳዳሪ መግቢያ</h3>
+    <p>እባክዎ 4 አሃዝ PIN ያስገቡ</p>
+    <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••">
+    <div class="pin-error" id="pinError"></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="checkPin()">ግባ</button>
+    <button class="close-pin" onclick="closeAdminLogin()">ወደ ድህረ ገጹ ተመለስ</button>
+  </div>
+</div>
+
+<!-- ===================== ADMIN PANEL ===================== -->
+<div id="adminPanel">
+  <div class="admin-header">
+    <div class="brand"><span class="stamp">ገ</span> አስተዳደር ዳሽቦርድ</div>
+    <div style="display:flex;gap:10px;">
+      <button class="back-site-btn" onclick="viewPublicSite()">ድህረ ገጽ ይመልከቱ</button>
+      <button class="logout-btn" onclick="logoutAdmin()">ውጣ</button>
+    </div>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-tab="overview" onclick="switchAdminTab('overview')">አጠቃላይ እይታ</button>
+    <button class="admin-tab" data-tab="animals" onclick="switchAdminTab('animals')">እንስሳት አያያዝ</button>
+    <button class="admin-tab" data-tab="finance" onclick="switchAdminTab('finance')">ገቢ/ወጪ</button>
+    <button class="admin-tab" data-tab="inquiries" onclick="switchAdminTab('inquiries')">የደንበኞች ጥያቄ</button>
+  </div>
+
+  <div class="admin-body">
+    <!-- OVERVIEW -->
+    <div class="admin-tab-panel" id="tab-overview">
+      <div class="stat-grid">
+        <div class="stat-card income"><div class="label">ጠቅላላ ገቢ</div><div class="value mono" id="statIncome">0 ብር</div></div>
+        <div class="stat-card expense"><div class="label">ጠቅላላ ወጪ</div><div class="value mono" id="statExpense">0 ብር</div></div>
+        <div class="stat-card"><div class="label">ተጣራ ትርፍ</div><div class="value mono" id="statNet">0 ብር</div></div>
+        <div class="stat-card"><div class="label">ያሉ እንስሳት</div><div class="value mono" id="statAvail">0</div></div>
+        <div class="stat-card"><div class="label">የተሸጡ እንስሳት</div><div class="value mono" id="statSold">0</div></div>
+        <div class="stat-card"><div class="label">አዲስ ጥያቄዎች</div><div class="value mono" id="statInquiries">0</div></div>
+      </div>
+      <div class="panel-box">
+        <h3>የቅርብ ጊዜ የገንዘብ እንቅስቃሴ</h3>
+        <table>
+          <thead><tr><th>ቀን</th><th>አይነት</th><th>መግለጫ</th><th>መጠን</th></tr></thead>
+          <tbody id="recentTxBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ANIMALS -->
+    <div class="admin-tab-panel" id="tab-animals" style="display:none;">
+      <div class="panel-box">
+        <h3>አዲስ እንስሳ ጨምር</h3>
+        <div class="form-row">
+          <div><label>አይነት</label>
+            <select id="aType"><option>በግ</option><option>ላም</option><option>በሬ</option><option>አህያ</option></select>
+          </div>
+          <div><label>ዝርያ/ብሬድ</label><input id="aBreed" placeholder="ምሳሌ፡ ዶርፐር"></div>
+          <div><label>ዕድሜ (ወር)</label><input id="aAge" type="number" placeholder="ምሳሌ፡ 12"></div>
+          <div><label>ክብደት (ኪ.ግ)</label><input id="aWeight" type="number" placeholder="ምሳሌ፡ 35"></div>
+          <div><label>ዋጋ (ብር)</label><input id="aPrice" type="number" placeholder="ምሳሌ፡ 8000"></div>
+          <div><label>ፎቶ URL (አማራጭ)</label><input id="aPhoto" placeholder="https://..."></div>
+        </div>
+        <div class="form-row" style="grid-template-columns:1fr;">
+          <div><label>አጭር መግለጫ</label><textarea id="aDesc" placeholder="ስለ እንስሳው አጭር መግለጫ..."></textarea></div>
+        </div>
+        <button class="btn-add" onclick="addAnimal()">➕ ጨምር</button>
+      </div>
+      <div class="panel-box">
+        <h3>ያሉ እንስሳት ዝርዝር</h3>
+        <table>
+          <thead><tr><th>አይነት</th><th>ዝርያ</th><th>ዕድሜ</th><th>ክብደት</th><th>ዋጋ</th><th>ሁኔታ</th><th></th></tr></thead>
+          <tbody id="animalsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="admin-tab-panel" id="tab-finance" style="display:none;">
+      <div class="panel-box">
+        <h3>ገቢ/ወጪ መዝግብ</h3>
+        <div class="form-row">
+          <div><label>አይነት</label>
+            <select id="tType"><option value="income">ገቢ</option><option value="expense">ወጪ</option></select>
+          </div>
+          <div><label>ምድብ</label><input id="tCategory" placeholder="ምሳሌ፡ ሽያጭ / መኖ / መጓጓዣ"></div>
+          <div><label>መግለጫ</label><input id="tDesc" placeholder="አጭር ማብራሪያ"></div>
+          <div><label>መጠን (ብር)</label><input id="tAmount" type="number"></div>
+          <div><label>ቀን</label><input id="tDate" type="date"></div>
+        </div>
+        <button class="btn-add" onclick="addTransaction()">➕ መዝግብ</button>
+      </div>
+      <div class="panel-box">
+        <h3>ሁሉም የገንዘብ እንቅስቃሴዎች</h3>
+        <table>
+          <thead><tr><th>ቀን</th><th>አይነት</th><th>ምድብ</th><th>መግለጫ</th><th>መጠን</th><th></th></tr></thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INQUIRIES -->
+    <div class="admin-tab-panel" id="tab-inquiries" style="display:none;">
+      <div class="panel-box">
+        <h3>ደንበኞች ያስገቡት ጥያቄ</h3>
+        <table>
+          <thead><tr><th>ቀን</th><th>ስም</th><th>ስልክ</th><th>የፈለጉት</th><th>መልዕክት</th><th></th></tr></thead>
+          <tbody id="inquiriesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

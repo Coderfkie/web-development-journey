@@ -1,0 +1,21 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+}
+
+.box{
+    width: 300px;
+    height: 200px;
+
+    padding: 20px;
+    margin: 50px;
+
+    border: 3px solid rgb(240, 77, 28);
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgb(250, 152, 40);
+    text-align: center;
+}

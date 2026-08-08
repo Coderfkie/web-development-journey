@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>የጠላ ቤት - ገቢ ወጪ መዝገብ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@500;700;900&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="clear-btn" id="clearBtn">ውሂብ አጽዳ</button>
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 64 64" fill="none">
+      <path d="M20 14 h24 l-2 8 h2 a6 6 0 0 1 6 6 v4 a6 6 0 0 1 -6 6 h-1 l-2 16 a4 4 0 0 1 -4 3.5 h-16 a4 4 0 0 1 -4 -3.5 L15 22 Z" fill="#C9972B" stroke="#F3ECDD" stroke-width="1.5"/>
+      <path d="M44 28 a6 6 0 0 1 6 6 v4 a6 6 0 0 1 -6 6" stroke="#F3ECDD" stroke-width="2" fill="none"/>
+      <rect x="19" y="10" width="26" height="5" rx="2" fill="#B5602D"/>
+    </svg>
+    <div>
+      <h1>የእናቴ ጠላ ቤት</h1>
+      <p>ገቢ • ወጪ • ዕዳ መዝገብ</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="loadingMsg" class="loading">ውሂብ በመጫን ላይ...</div>
+
+  <div id="appRoot" class="hidden">
+
+    <!-- DASHBOARD -->
+    <div id="tab-dashboard" class="tabpage">
+      <div class="cards">
+        <div class="card income"><div class="label">የዛሬ ገቢ</div><div class="value" id="d-today-income">0 ብር</div></div>
+        <div class="card expense"><div class="label">የዛሬ ወጪ</div><div class="value" id="d-today-expense">0 ብር</div></div>
+        <div class="card profit"><div class="label">የዛሬ ትርፍ</div><div class="value" id="d-today-profit">0 ብር</div></div>
+        <div class="card debt"><div class="label">ያልተከፈለ ዕዳ</div><div class="value" id="d-debt">0 ብር</div></div>
+      </div>
+
+      <section class="panel">
+        <h2><span class="dot"></span> የወሩ ጠቅላላ ድምር</h2>
+        <div class="entry"><div class="main">ገቢ</div><div class="amt income" id="m-income">0 ብር</div></div>
+        <div class="entry"><div class="main">ወጪ</div><div class="amt expense" id="m-expense">0 ብር</div></div>
+        <div class="entry"><div class="main">ትርፍ</div><div class="amt" id="m-profit" style="color:var(--clay-dark)">0 ብር</div></div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="dot"></span> ያለፉ 7 ቀናት</h2>
+        <div class="bars" id="weekBars"></div>
+      </section>
+    </div>
+
+    <!-- SALES -->
+    <div id="tab-sales" class="tabpage hidden">
+      <section class="panel">
+        <h2><span class="dot"></span> አዲስ ሽያጭ መዝግብ</h2>
+        <label>ቀን</label>
+        <input type="date" id="s-date">
+
+        <label>ዓይነት</label>
+        <div class="type-toggle">
+          <div class="type-btn selected" data-type="ጣሳ" data-price="30">ጣሳ<strong>30 ብር</strong></div>
+          <div class="type-btn" data-type="ኮዳ" data-price="100">ኮዳ<strong>100 ብር</strong></div>
+        </div>
+
+        <label>ብዛት</label>
+        <div class="qty-row">
+          <button class="qty-btn" id="s-qty-minus">−</button>
+          <input type="number" id="s-qty" value="1" min="1">
+          <button class="qty-btn" id="s-qty-plus">+</button>
+        </div>
+
+        <div class="checkline">
+          <input type="checkbox" id="s-credit">
+          <label style="margin:0" for="s-credit">በዱቤ ነው የተሸጠው (ገንዘቡ ገና አልተከፈለም)</label>
+        </div>
+        <div id="s-customer-wrap" class="hidden">
+          <label>የደንበኛ ስም</label>
+          <input type="text" id="s-customer" placeholder="ለምሳሌ: አበበ">
+        </div>
+
+        <div class="total-preview">
+          <span>ጠቅላላ ድምር</span>
+          <strong id="s-total">30 ብር</strong>
+        </div>
+
+        <button class="btn-primary" id="s-submit">ሽያጭ መዝግብ</button>
+      </section>
+
+      <section class="panel">
+        <h2><span class="dot"></span> የዛሬ ሽያጮች</h2>
+        <div id="s-list"></div>
+      </section>
+    </div>
+
+    <!-- EXPENSES -->
+    <div id="tab-expense" class="tabpage hidden">
+      <section class="panel">
+        <h2><span class="dot"></span> አዲስ ወጪ መዝግብ</h2>
+        <label>ቀን</label>
+        <input type="date" id="e-date">
+
+        <label>የግብዓት ዓይነት</label>
+        <select id="e-item">
+          <option value="ገብስ">ገብስ</option>
+          <option value="ብቅል">ብቅል</option>
+          <option value="ጌሾ">ጌሾ</option>
+          <option value="የጠላ ቡሆ">የጠላ ቡሆ</option>
+          <option value="ውሃ">ውሃ</option>
+          <option value="ማገዶ/ጋዝ">ማገዶ/ጋዝ</option>
+          <option value="ሌላ">ሌላ...</option>
+        </select>
+        <div id="e-other-wrap" class="hidden">
+          <label>የወጪ ስም ይግለጹ</label>
+          <input type="text" id="e-other" placeholder="ለምሳሌ: ጣሳ መግዣ">
+        </div>
+
+        <label>የገንዘብ መጠን (ብር)</label>
+        <input type="number" id="e-amount" min="0" placeholder="0">
+
+        <label>ማስታወሻ (አማራጭ)</label>
+        <input type="text" id="e-note" placeholder="ማንኛውም ተጨማሪ መረጃ">
+
+        <button class="btn-primary olive" id="e-submit">ወጪ መዝግብ</button>
+      </section>
+
+      <section class="panel">
+        <h2><span class="dot"></span> የዛሬ ወጪዎች</h2>
+        <div id="e-list"></div>
+      </section>
+    </div>
+
+    <!-- DEBT -->
+    <div id="tab-debt" class="tabpage hidden">
+      <section class="panel">
+        <h2><span class="dot"></span> ያልተከፈለ ዱቤ ዝርዝር</h2>
+        <div id="debt-list"></div>
+      </section>
+    </div>
+
+    <!-- REPORT -->
+    <div id="tab-report" class="tabpage hidden">
+      <section class="panel">
+        <h2><span class="dot"></span> ሪፖርት በጊዜ ገደብ</h2>
+        <div class="range-row">
+          <div><label>ከቀን</label><input type="date" id="r-from"></div>
+          <div><label>እስከ ቀን</label><input type="date" id="r-to"></div>
+        </div>
+        <div class="total-preview" style="margin-top:14px;">
+          <span>ጠቅላላ ገቢ</span><strong id="r-income" style="color:var(--gold-dark)">0 ብር</strong>
+        </div>
+        <div class="total-preview">
+          <span>ጠቅላላ ወጪ</span><strong id="r-expense" style="color:var(--olive-dark)">0 ብር</strong>
+        </div>
+        <div class="total-preview">
+          <span>ትርፍ</span><strong id="r-profit" style="color:var(--clay-dark)">0 ብር</strong>
+        </div>
+        <div class="grain-divider"></div>
+        <label>የተሸጠ ብዛት</label>
+        <div class="entry"><div class="main">ጣሳ</div><div class="amt" id="r-qty-tasa">0</div></div>
+        <div class="entry"><div class="main">ኮዳ</div><div class="amt" id="r-qty-koda">0</div></div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+    ዳሽቦርድ
+  </button>
+  <button class="tab-btn" data-tab="sales">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>
+    ሽያጭ
+  </button>
+  <button class="tab-btn" data-tab="expense">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8 10h8"/></svg>
+    ወጪ
+  </button>
+  <button class="tab-btn" data-tab="debt">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg>
+    ዕዳ
+  </button>
+  <button class="tab-btn" data-tab="report">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M10 19V9M16 19v-6M22 19V3"/></svg>
+    ሪፖርት
+  </button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="am" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የእማማ ኮረፌ ጠላ መቆጣጠሪያ</title>
+    <style>
+        :root {
+            --primary-color: #d35400;
+            --secondary-color: #2c3e50;
+            --success-color: #27ae60;
+            --danger-color: #c0392b;
+            --bg-color: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #333;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 {
+            margin: 0 0 10px 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Dashboard Summary Box */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card.income { border-top-color: var(--success-color); }
+        .card.expense { border-top-color: var(--danger-color); }
+        .card.profit { border-top-color: #2980b9; }
+
+        .card-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Quick Sales Section */
+        .quick-sales {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-tasa { background-color: #f39c12; color: white; }
+        .btn-koda { background-color: #e67e22; color: white; }
+        .btn-submit { background-color: var(--success-color); color: white; width: 100%; }
+        .btn-delete { background-color: var(--danger-color); color: white; padding: 5px 10px; font-size: 12px; }
+
+        button:hover { opacity: 0.9; }
+
+        /* Forms Grid */
+        .forms-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        /* History Table */
+        .history-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) { background-color: #f2f2f2; }
+
+        .type-ሽያጭ { color: var(--success-color); font-weight: bold; }
+        .type-ወጪ { color: var(--danger-color); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>የእማማ ኮረፌ ጠላ ንግድ መቆጣጠሪያ</h1>
+        <p>የሽያጭ፣ ወጪ እና የትርፍ መመዝገቢያ ሲስተም</p>
+    </header>
+
+    <div class="container">
+
+        <!-- የገንዘብ ማጠቃለያ ካርዶች -->
+        <div class="dashboard">
+            <div class="card income">
+                <h3>ጠቅላላ ገቢ</h3>
+                <div class="card-value" id="total-income">0 ብር</div>
+            </div>
+            <div class="card expense">
+                <h3>ጠቅላላ ወጪ</h3>
+                <div class="card-value" id="total-expense">0 ብር</div>
+            </div>
+            <div class="card profit">
+                <h3>የተጣራ ትርፍ</h3>
+                <div class="card-value" id="net-profit">0 ብር</div>
+            </div>
+        </div>
+
+        <!-- ፈጣን የሽያጭ መመዝገቢያ (ለእያንዳንዱ ደንበኛ ወዲያውኑ መመዝገቢያ) -->
+        <div class="quick-sales">
+            <h2>ወዲያውኑ መመዝገቢያ (ፈጣን ሽያጭ)</h2>
+            <p>ደንበኛ ሲገዛ እነዚህን ቁልፎች በመጫን ወዲያውኑ መመዝገብ ይችላሉ፡</p>
+            <div class="btn-group">
+                <button class="btn-tasa" onclick="addQuickSale('ጣሳ', 30)">+1 ጣሳ (30 ብር)</button>
+                <button class="btn-koda" onclick="addQuickSale('ኮዳ', 100)">+1 ኮዳ (100 ብር)</button>
+            </div>
+        </div>
+
+        <!-- የዝርዝር ወጪ መመዝገቢያ ፎርም -->
+        <div class="forms-section">
+            <h2>የወጪ መመዝገቢያ (የጥሬ ዕቃ)</h2>
+            <form id="expense-form" onsubmit="saveExpense(event)">
+                <div class="form-group">
+                    <label for="expense-item">የወጪው ዓይነት (ለምሳሌ፡ ገብስ፣ እንጨት፣ እርሾ...)</label>
+                    <input type="text" id="expense-item" placeholder="የዕቃው ስም ያስገቡ" required>
+                </div>
+                <div class="form-group">
+                    <label for="expense-amount">የወጪ መጠን (በብር)</label>
+                    <input type="number" id="expense-amount" placeholder="ዋጋውን ያስገቡ" required min="1">
+                </div>
+                <button type="submit" class="btn-submit">ወጪ መዝግብ</button>
+            </form>
+        </div>
+
+        <!-- የግብይት ታሪክ ማሳያ ሰንጠረዥ -->
+        <div class="history-section">
+            <h2>የቅርብ ጊዜ እንቅስቃሴዎች (ታሪክ)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ቀን እና ሰዓት</th>
+                        <th>ዓይነት</th>
+                        <th>ዝርዝር መግለጫ</th>
+                        <th>ገንዘብ (ብር)</th>
+                        <th>ድርጊት</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table-body">
+                    <!-- መረጃዎች በጃቫስክሪፕት እዚህ ይገባሉ -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // ከመሸጎጫው (LocalStorage) መረጃዎችን ማምጣት
+        let transactions = JSON.parse(localStorage.getItem('korfe_transactions')) || [];
+
+        // ገጹ ሲከፈት መረጃዎችን አድስ
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDashboard();
+        });
+
+        // ፈጣን ሽያጭ ለመመዝገብ
+        function addQuickSale(itemType, price) {
+            const now = new Date();
+            const dateStr = now.toLocaleString('am-ET', { hour12: true });
+
+            const newSale = {
+                id: Date.now(),
+                date: dateStr,
+                type: 'ሽያጭ',
+                description: '1 ' + itemType + ' ኮረፌ ሽያጭ',
+                amount: price
+            };
+
+            transactions.unshift(newSale); // አዲሱን መረጃ ከላይ ለማድረግ
+            saveToLocalStorage();
+            updateDashboard();
+        }
+
+        // ዝርዝር ወጪ ለመመዝገብ
+        function saveExpense(event) {
+            event.preventDefault();
+            
+            const item = document.getElementById('expense-item').value;
+            const amount = parseFloat(document.getElementById('expense-amount').value);
+            const now = new Date();
+            const dateStr = now.toLocaleString('am-ET', { hour12: true });
+
+            const newExpense = {
+                id: Date.now(),
+                date: dateStr,
+                type: 'ወጪ',
+                description: item + ' (የጥሬ ዕቃ ግዢ)',
+                amount: amount
+            };
+
+            transactions.unshift(newExpense);
+            saveToLocalStorage();
+            updateDashboard();
+
+            // ፎርሙን ባዶ ለማድረግ
+            document.getElementById('expense-form').reset();
+        }
+
+        // የተሳሳተ መረጃ ለማጥፋት
+        function deleteTransaction(id) {
+            if(confirm('ይህንን መዝገብ በእርግጠኝነት ማጥፋት ይፈልጋሉ?')) {
+                transactions = transactions.filter(t => t.id !== id);
+                saveToLocalStorage();
+                updateDashboard();
+            }
+        }
+
+        // ዳሽቦርዱን እና ታሪኩን ማዘመኛ
+        function updateDashboard() {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            const tableBody = document.getElementById('history-table-body');
+            
+            tableBody.innerHTML = '';
+
+            transactions.forEach(t => {
+                if (t.type === 'ሽያጭ') {
+                    totalIncome += t.amount;
+                } else if (t.type === 'ወጪ') {
+                    totalExpense += t.amount;
+                }
+
+                // ታሪኩን በሰንጠረዥ ውስጥ መጻፍ
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${t.date}</td>
+                    <td class="type-${t.type}">${t.type}</td>
+                    <td>${t.description}</td>
+                    <td>${t.amount} ብር</td>
+                    <td><button class="btn-delete" onclick="deleteTransaction(${t.id})">አጥፋ</button></td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            const netProfit = totalIncome - totalExpense;
+
+            // ማጠቃለያዎቹን በገጹ ላይ ማሳየት
+            document.getElementById('total-income').innerText = totalIncome + ' ብር';
+            document.getElementById('total-expense').innerText = totalExpense + ' ብር';
+            document.getElementById('net-profit').innerText = netProfit + ' ብር';
+            
+            // የትርፉን ቀለም ማስተካከያ (ኪሳራ ከሆነ በቀይ እንዲታይ)
+            if(netProfit < 0) {
+                document.getElementById('net-profit').style.color = '#c0392b';
+            } else {
+                document.getElementById('net-profit').style.color = '#27ae60';
+            }
+        }
+
+        // መረጃዎችን LocalStorage ውስጥ ማስቀመጫ
+        function saveToLocalStorage() {
+            localStorage.setItem('korfe_transactions', JSON.stringify(transactions));
+        }
+    </script>
+</body>
+</html>

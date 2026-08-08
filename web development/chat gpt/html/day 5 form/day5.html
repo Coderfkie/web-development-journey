@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>day 5 html forms</title>
+</head>
+<body>
+    <h1>Student Registration Form </h1>
+    <form>
+    <label for="name">Full Name</label>
+    <input type="text" required id="name" placeholder="Enter your Full Name">
+    <br>
+    <label for="email">Email</label>
+    <input type="email" required id="email" placeholder="Enter Email">
+    <br>
+    <label for="password">Password</label>
+    <input type="password" required id="password" placeholder="Enter Password">
+     <br>
+    <label for="number">Age</label>
+    <input type="number" required id="number" placeholder="Enter Age">
+    <br>
+    <label for="birthdate">Birth Date</label>
+    <input type="date" required id="birthdate" placeholder="Enter Birth Date">
+     <br>
+    <label for="gender">Gender</label>
+    <input type="radio" id="male" name="gender">Male
+    <input type="radio" id="female" name="gender">female
+    <br>
+    <label for="select">Department</label>
+    <select id="department">
+        <option>Computer Science</option>
+        <option>Software Engineering</option>
+        <option>Information Technology</option>
+    </select>
+    <br>
+    <label for="Hobbies">Hobbies</label>
+    <input type="checkbox">coding
+    <input type="checkbox">movie
+    <input type="checkbox">football
+    <br>
+    <label for="about">About yourself</label>
+    <textarea id="about" placeholder="Enter about yourself"></textarea>
+    <br>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+   </form>
+</body>
+</html>

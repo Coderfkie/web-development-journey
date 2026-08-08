@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: #0b0b0b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.8s ease;
+  overflow: hidden;
+}
+
+
+body.light-on {
+  background: radial-gradient(circle at left,
+    rgba(255, 230, 170, 0.8),
+    #0b0b0b 60%);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+}
+
+
+.lamp {
+  position: relative;
+}
+
+.lamp-head {
+  width: 140px;
+  height: 70px;
+  background: #222;
+  border-radius: 70px 70px 0 0;
+  transition: background 0.5s, box-shadow 0.5s;
+}
+
+body.light-on .lamp-head {
+  background: #fff1b8;
+  box-shadow: 0 0 150px 60px rgba(255, 235, 170, 0.6);
+}
+
+.lamp-arm {
+  width: 12px;
+  height: 140px;
+  background: #aaa;
+  margin: auto;
+}
+
+.lamp-base {
+  width: 60px;
+  height: 10px;
+  background: #888;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.login-box {
+  width: 300px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  color: white;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffd36a, #e6b800);
+  font-weight: 600;
+}
+
+.rope {
+  width: 4px;
+  height: 120px;
+  background: #ddd;
+  margin: 0 auto;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.rope::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+
+.rope.pull {
+  transform: translateY(10px);
+}
+
+.lamp {
+  position: relative;
+}
+
+
+.rope {
+  position: absolute;
+  top: 70px;              
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 140px;
+  background: #ddd;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.rope::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+.rope.pull {
+  transform: translateX(-50%) translateY(12px);
+}
+login.innerText {
+  color: rgb(240, 27, 19);
+}
+h1 { font-family: Cambria, 'Cambria', Cambria; color: #cef037; margin-bottom: 10px; }
+h2 { font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; color: #35ee35;  display: inline-block; margin-bottom: 20px; }
+
+

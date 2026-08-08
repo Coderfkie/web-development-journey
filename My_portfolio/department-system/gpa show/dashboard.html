@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Student Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="dashboard">
+
+    <div class="card student-info">
+        <h3>Student Information</h3>
+        <p><strong>Name:</strong> Fekadu Fentahun</p>
+        <p><strong>ID:</strong> 12345</p>
+        <p><strong>Department:</strong> Computer Science</p>
+        <p><strong>Year:</strong> 2nd Year</p>
+        <p><strong>University:</strong> Debre Markos University</p>
+    </div>
+
+    <div class="card gpa-section">
+        <h3>Semester 1 Grades</h3>
+        <table>
+            <tr>
+                <th>Course</th>
+                <th>Grade</th>
+                <th>Credit</th>
+            </tr>
+            <tr>
+                <td>Data Structure</td>
+                <td>A</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>Database</td>
+                <td>B+</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>Operating System</td>
+                <td>A-</td>
+                <td>4</td>
+            </tr>
+        </table>
+
+        <div class="gpa-box">
+            <h4>Semester GPA: <span>3.67</span></h4>
+            <h4>Cumulative GPA: <span>3.54</span></h4>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    
+if(localStorage.getItem("studentLoggedIn") !== "true"){
+    window.location.href = "index.html";
+}
+
+function logout(){
+    localStorage.removeItem("studentLoggedIn");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

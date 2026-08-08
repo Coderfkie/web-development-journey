@@ -1,0 +1,103 @@
+/* Reset default margins and fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body styling */
+body {
+    background: #f0f4f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* Header */
+h1 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 2rem;
+}
+
+/* Input fields styling */
+input[type="number"], input[type="text"] {
+    width: 200px;
+    padding: 8px 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+input[type="number"]:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: #1e3a8a;
+    box-shadow: 0 0 5px rgba(30, 58, 138, 0.5);
+}
+
+/* Buttons styling */
+button {
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #3b5bbc;
+    transform: translateY(-2px);
+}
+
+/* Container for courses */
+.course-input {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 300px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 2px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Results styling */
+#results {
+    background: #fff;
+    width: 320px;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+#results h2 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media(max-width: 400px) {
+    input[type="number"], input[type="text"], .course-input, #results {
+        width: 90%;
+    }
+}

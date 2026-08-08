@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fekadu Fentahun | Portfolio</title>
+    <link rel="icon" href="image/cv-title.png" type="image/png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="top-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="image/cv.png" alt="Fekadu">
+                <span>Fekadu.</span>
+            </div>
+            <ul id="nav-list">
+                <ul id="nav-list">
+    <li><button onclick="showSection('home')" class="tab-btn active"><i class="fas fa-home"></i> Home</button></li>
+    <li><button onclick="showSection('about')" class="tab-btn"><i class="fas fa-user"></i> About Me</button></li>
+    <li><button onclick="showSection('skills')" class="tab-btn"><i class="fas fa-code"></i> Skills</button></li>
+    <li><button onclick="showSection('education')" class="tab-btn"><i class="fas fa-graduation-cap"></i> Education</button></li>
+    <li><button onclick="showSection('certificates')" class="tab-btn"><i class="fas fa-certificate"></i> Certificates</button></li>
+    <li><button onclick="showSection('projects')" class="tab-btn"><i class="fas fa-project-diagram"></i> Projects</button></li>
+    <li><button onclick="showSection('contact')" class="tab-btn"><i class="fas fa-envelope"></i> Contact</button></li>
+</ul>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="content-wrapper">
+        <div class="container">
+            <section id="home" class="tab-content active">
+                <div class="home-hero">
+                    <h1>Welcome to My Portfolio</h1>
+                    <p>I am <strong>Fekadu Fentahun</strong>, a passionate Computer Science student and Software Developer.</p>
+                    <div class="home-page-image">
+                        <img src="image/home page.png" alt="Fekadu Fentahun">
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="tab-content">
+                <h1>Fekadu Fentahun</h1>
+                <h3>Computer Science Student</h3>
+                <p>I am a second-year Computer Science student at Debre Markos University...</p>
+            </section>
+
+            <section id="skills" class="tab-content">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Languages</h3>
+                    <div class="skill-tags">
+                        <span class="tag" data-info="Java: OOP & Desktop Apps">Java</span>
+                        <span class="tag" data-info="C++: DSA & Systems">C++</span>
+                        <span class="tag" data-info="SQL: Database Design">SQL</span>
+                        <span class="tag" data-info="HTML/CSS: Modern Web">HTML/CSS</span>
+                    </div>
+                </div>
+                <div id="skill-details">
+                    <p id="skill-text">Click on a skill to see more details.</p>
+                </div>
+            </section>
+
+            <section id="projects" class="tab-content">
+                <h2>Featured Projects</h2>
+                <div class="project-grid">
+                    <div class="project-card">
+                        <div class="project-img-placeholder"><i class="fas fa-pills"></i></div>
+                        <h3>Pharmacy Management</h3>
+                        <p>Java-based system for medicine and pharmacist records.</p>
+                        <div class="project-buttons">
+                            <a href="#" class="demo-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="https://github.com/Coderfkie/..." target="_blank" class="repo-btn"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-img-placeholder"><i class="fas fa-calculator"></i></div>
+                        <h3>CGPA Calculator</h3>
+                        <p>C++ application for university grading standards.</p>
+                        <div class="project-buttons">
+                            <a href="#" class="demo-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="https://github.com/Coderfkie/..." target="_blank" class="repo-btn"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="tab-content">
+                <h2>Connect with Me</h2>
+                 <div class="contact-social-icons">
+    <a href="https://www.upwork.com/freelancers/~019131bee4e4b2619f" target="_blank" class="upwork"><i class="fa-brands fa-upwork"></i></a>
+    <a href="https://www.linkedin.com/in/coderfkie" target="_blank" class="linkedin"><i class="fab fa-linkedin"></i></a>
+    <a href="https://github.com/Coderfkie" target="_blank" class="github"><i class="fab fa-github"></i></a>
+    <a href="https://instagram.com/coderfkie" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://t.me/coderfkie" target="_blank" class="telegram"><i class="fab fa-telegram"></i></a>
+    <a href="https://tiktok.com/@coderfkie" target="_blank" class="tiktok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://facebook.com/coderfkie" target="_blank" class="facebook"><i class="fab fa-facebook"></i></a>
+    <a href="https://youtube.com/@coderfkie" target="_blank" class="youtube"><i class="fab fa-youtube"></i></a>
+</div>
+                <form id="contact-form">
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Message"></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="copyright-footer">
+        <p>&copy; <span id="year"></span> Fekadu Fentahun. All rights reserved.</p>
+    </footer>
+</body>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>GPA & CGPA Calculator</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Simple University GPA & CGPA Calculator</h1>
+
+    <!-- Number of courses -->
+    <div class="course-input">
+        <label for="numCourses">Number of courses:</label>
+        <input type="number" id="numCourses" min="1" placeholder="Enter number of courses">
+        <button onclick="createCourseInputs()">Next</button>
+    </div>
+
+    <!-- Dynamic course inputs -->
+    <div id="courseInputs"></div>
+
+    <!-- Previous CGPA and credits -->
+    <div class="course-input">
+        <label for="prevCGPA">Previous CGPA (0 if none):</label>
+        <input type="number" id="prevCGPA" step="0.01" value="0">
+
+        <label for="prevCredits">Previous Total Credits:</label>
+        <input type="number" id="prevCredits" value="0">
+    </div>
+
+    <!-- Calculate button -->
+    <button onclick="calculateGPA()">Calculate GPA & CGPA</button>
+
+    <!-- Results section -->
+    <div id="results"></div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>

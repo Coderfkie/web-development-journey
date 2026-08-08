@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(-45deg, #0f0f0f, #1a1a2e, #0f0f0f, #1a1a2e);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    color: white;
+}
+
+@keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+nav {
+    position: fixed;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    color: #00ffe0;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ff00ff;
+}
+
+section {
+    min-height: 100vh;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #00ffe0;
+}
+
+.typing {
+    color: #ff00ff;
+    font-weight: bold;
+}
+.project-card {
+    background: rgba(255,255,255,0.07);
+    padding: 25px;
+    width: 280px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    transition: 0.4s ease;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #00ffe0;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #00ffe0;
+    color: black;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff00ff;
+    color: white;
+}
+
+form input, form textarea {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+footer {
+    padding: 20px;
+    background: black;
+    text-align: center;
+}
+.projects-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+.project-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+body {
+    padding-top: 70px;
+}
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .project-card {
+        width: 90%;
+    }
+
+    form input,
+    form textarea {
+        width: 95%;
+    }
+}
+
+.social-floating {
+    position: fixed;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.social-floating a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #00ffe0;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.social-floating a:hover {
+    background: #ff00ff;
+    color: white;
+    transform: scale(1.2);
+}
+@media (max-width: 768px) {
+    .social-floating {
+        display: none;
+    }
+}

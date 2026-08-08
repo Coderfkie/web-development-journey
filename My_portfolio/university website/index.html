@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fekadu Fentahun — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="coord-readout" id="coordReadout">X 000 / Y 000</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo">FF<span>.</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="kicker">// software engineer · based in Addis Ababa</p>
+      <h1>I build interfaces<br>that <span class="accent">measure twice</span><br>and ship once.</h1>
+      <p class="hero-lede">Six years turning rough specs into systems people actually trust — spanning fintech dashboards, field-data tools, and the odd weekend instrument.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">See the work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-ruler" aria-hidden="true"></div>
+  </section>
+
+  <section class="logos">
+    <div class="wrap">
+      <p class="logos-label">Trusted by teams at</p>
+      <div class="logos-row">
+        <span>Birr&nbsp;Labs</span><span>Nile&nbsp;Robotics</span><span>Kiraz</span><span>Dashen&nbsp;Cloud</span><span>Greenhouse&nbsp;Co.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">01 — Selected work</p>
+        <h2>Four problems worth solving</h2>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="product">Product</button>
+        <button class="filter-btn" data-filter="data">Data tools</button>
+        <button class="filter-btn" data-filter="systems">Design systems</button>
+      </div>
+
+      <div class="work-grid" id="workGrid">
+        <article class="work-card" data-cat="product">
+          <div class="work-num">001</div>
+          <h3>Ledger — reconciliation dashboard</h3>
+          <p>Cut manual reconciliation time at a 40-person fintech from two days to forty minutes with a rule-built matching engine.</p>
+          <div class="tags"><span>React</span><span>Node</span><span>Postgres</span></div>
+        </article>
+        <article class="work-card" data-cat="data">
+          <div class="work-num">002</div>
+          <h3>Tana Sense — field sensor console</h3>
+          <p>Offline-first console for students logging water-quality readings across eleven lake stations with patchy connectivity.</p>
+          <div class="tags"><span>Svelte</span><span>IndexedDB</span><span>Python</span></div>
+        </article>
+        <article class="work-card" data-cat="systems">
+          <div class="work-num">003</div>
+          <h3>Kiraz UI — component library</h3>
+          <p>A 60-component design system adopted across four product teams, with a token pipeline that ships to Figma and code together.</p>
+          <div class="tags"><span>TypeScript</span><span>Storybook</span></div>
+        </article>
+        <article class="work-card" data-cat="product">
+          <div class="work-num">004</div>
+          <h3>Roadrunner — delivery routing</h3>
+          <p>Rebuilt route optimization for a last-mile courier, dropping average delivery time 18% across three cities.</p>
+          <div class="tags"><span>Vue</span><span>Mapbox</span><span>Go</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="wrap about-grid">
+      <div class="about-portrait" aria-hidden="true">
+        <svg viewBox="0 0 200 200" width="100%" height="100%">
+          <rect width="200" height="200" fill="#101820"/>
+          <circle cx="100" cy="80" r="42" fill="none" stroke="#E8A33D" stroke-width="1.5"/>
+          <path d="M40 190 Q100 130 160 190" fill="none" stroke="#E8A33D" stroke-width="1.5"/>
+          <circle cx="100" cy="80" r="2" fill="#E8A33D"/>
+        </svg>
+      </div>
+      <div>
+        <p class="kicker">02 — About</p>
+        <h2>Trained as an engineer, paid to care about pixels.</h2>
+        <p class="about-text">I started in embedded systems, which means I still think in tolerances: what happens at the edge case, what fails silently, what a user does when the network drops. That instinct now mostly goes into web products — but it shows up in the seams, not just the surface.</p>
+        <p class="about-text">Outside of client work I maintain two open-source charting libraries and run a small monthly meetup for product engineers in Addis.</p>
+        <ul class="stat-list">
+          <li><strong>6</strong><span>years building products</span></li>
+          <li><strong>23</strong><span>shipped projects</span></li>
+          <li><strong>4</strong><span>countries worked across</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process-section">
+    <div class="wrap">
+      <p class="kicker">03 — Process</p>
+      <h2>How a project actually moves</h2>
+      <div class="process-list">
+        <div class="process-row">
+          <span class="process-tag">Spec</span>
+          <p>Start by writing down what "done" means before any design opens — most scope problems are agreement problems.</p>
+        </div>
+        <div class="process-row">
+          <span class="process-tag">Sketch</span>
+          <p>Low-fidelity flows first, tested against the spec, not against taste.</p>
+        </div>
+        <div class="process-row">
+          <span class="process-tag">Build</span>
+          <p>Real data from day one — fixtures hide the bugs that matter.</p>
+        </div>
+        <div class="process-row">
+          <span class="process-tag">Harden</span>
+          <p>A week of deliberately trying to break it before anyone else touches it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="wrap contact-inner">
+      <div>
+        <p class="kicker">04 — Contact</p>
+        <h2>Have a project worth measuring twice?</h2>
+        <p class="hero-lede">Currently taking on one new engagement starting next quarter.</p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <label>
+          Name
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          What are you building?
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Fekadu Fentahun</span>
+    <div class="footer-links">
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
